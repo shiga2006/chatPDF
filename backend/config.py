@@ -2,7 +2,7 @@ import os
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-    DATABASE_URL: str = "mysql+pymysql://root:rootpassword@localhost:3306/chatpdf_db"
+    DATABASE_URL: str = "sqlite:///./chatpdf.db"
     JWT_SECRET: str = "supersecretjwtkeyforagenticassistant123!@#"
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     OPENAI_API_KEY: str = ""
     CHROMA_DIR: str = "chromadb"
     UPLOAD_DIR: str = "uploads"
+    ENVIRONMENT: str = "development"
+    MCP_MONITORING_DEV_TOOLS: bool = False
 
     class Config:
         env_file = ".env"

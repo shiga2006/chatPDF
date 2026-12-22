@@ -15,7 +15,7 @@ Tools are organized by domain capability clusters:
 
 import json
 import logging
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 from dataclasses import dataclass, field
 
 logger = logging.getLogger(__name__)
@@ -332,6 +332,9 @@ class AgentToolRegistry:
 
     def __init__(self):
         self._tools: Dict[str, AgentTool] = {}
+        self._change_listeners: List[
+            Callable[[AgentTool, Optional[AgentTool]], None]
+        ] = []
         self._register_defaults()
 
     def _register_defaults(self) -> None:
@@ -351,14 +354,33 @@ class AgentToolRegistry:
 
     def register(self, tool: AgentTool) -> None:
         """Register a new tool."""
+        previous = self._tools.get(tool.name)
         self._tools[tool.name] = tool
         logger.debug(f"Registered MCP tool: {tool.name} ({tool.category})")
+        self._notify_change(tool, previous)
+
+    def add_change_listener(
+        self, listener: Callable[[AgentTool, Optional[AgentTool]], None]
+    ) -> None:
+        """Subscribe to tool additions, replacements, and removals."""
+        if listener not in self._change_listeners:
+            self._change_listeners.append(listener)
+
+    def _notify_change(
+        self, tool: AgentTool, previous: Optional[AgentTool]
+    ) -> None:
+        for listener in tuple(self._change_listeners):
+            try:
+                listener(tool, previous)
+            except Exception:
+                logger.exception("MCP tool registry listener failed for %s", tool.name)
 
     def unregister(self, tool_name: str) -> bool:
         """Unregister a tool by name."""
         if tool_name in self._tools:
-            del self._tools[tool_name]
+            removed = self._tools.pop(tool_name)
             logger.debug(f"Unregistered MCP tool: {tool_name}")
+            self._notify_change(removed, removed)
             return True
         return False
 

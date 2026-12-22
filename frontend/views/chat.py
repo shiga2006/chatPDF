@@ -6,6 +6,24 @@ from frontend.utils import (
 
 def show_chat():
     st.markdown("<h2 style='font-weight: 700; margin-bottom: 20px;'>Enterprise Knowledge Assistant</h2>", unsafe_allow_html=True)
+
+    latest_route = st.session_state.get("latest_routing_monitor")
+    if latest_route:
+        with st.expander("🧭 Latest query routing diagnostics", expanded=False):
+            st.write("**Query:**", latest_route.get("query", "—"))
+            st.write("**Status:**", latest_route.get("status", "—"))
+            entropy = latest_route.get("normalized_entropy")
+            st.write(
+                "**Normalized entropy:**",
+                f"{entropy:.3f}" if isinstance(entropy, (int, float)) else "Not available",
+            )
+            st.write("**Selected clusters:**", latest_route.get("selected_cluster_ids", []))
+            st.write("**Candidate tools:**", latest_route.get("candidate_tool_names", []))
+            st.write("**Executed agent:**", latest_route.get("executed_agent", "—"))
+            st.caption(
+                "This graph currently executes one selected agent; it does not execute "
+                "each selected cluster independently."
+            )
     
     # 1. Fetch history and documents list
     history = get_chat_history_api()
@@ -16,6 +34,8 @@ def show_chat():
         st.session_state.current_session_id = None
     if "chat_input_val" not in st.session_state:
         st.session_state.chat_input_val = ""
+    if "is_new_chat" not in st.session_state:
+        st.session_state.is_new_chat = st.session_state.current_session_id is None
         
     # --- RENDER SIDEBAR CONTROLS ---
     st.sidebar.markdown("<h4 style='color: #a78bfa;'>Conversations</h4>", unsafe_allow_html=True)
@@ -23,6 +43,7 @@ def show_chat():
     # New Chat Button
     if st.sidebar.button("➕ New Chat Session", use_container_width=True, type="primary"):
         st.session_state.current_session_id = None
+        st.session_state.is_new_chat = True
         st.session_state.selected_docs_scope = []
         st.toast("Started a new conversation session.")
         st.rerun()
@@ -30,6 +51,8 @@ def show_chat():
     # List active chat sessions
     if not history:
         st.sidebar.info("No active chat sessions.")
+    elif st.session_state.is_new_chat:
+        st.sidebar.info("Draft new conversation — choose documents below or send a question.")
     else:
         # Create dictionary for select list
         sessions_map = {s["id"]: s["session_name"] for s in history}
@@ -48,6 +71,7 @@ def show_chat():
         
         if selected_sid != st.session_state.current_session_id:
             st.session_state.current_session_id = selected_sid
+            st.session_state.is_new_chat = False
             st.rerun()
             
     st.sidebar.markdown("<hr style='border-color: #33334d; margin: 15px 0;'/>", unsafe_allow_html=True)
@@ -162,11 +186,36 @@ def show_chat():
             if response:
                 # Update text response
                 message_placeholder.markdown(response["answer"])
+                routing_monitor = response.get("routing_monitor")
+                if routing_monitor:
+                    st.session_state.latest_routing_monitor = routing_monitor
+                    with citations_placeholder.container():
+                        with st.expander("🧭 View routing diagnostics", expanded=False):
+                            st.write("**Routing status:**", routing_monitor.get("status", "—"))
+                            entropy = routing_monitor.get("normalized_entropy")
+                            st.write(
+                                "**Normalized entropy:**",
+                                f"{entropy:.3f}" if isinstance(entropy, (int, float)) else "Not available",
+                            )
+                            st.write(
+                                "**Selected clusters:**",
+                                routing_monitor.get("selected_cluster_ids", []),
+                            )
+                            st.write(
+                                "**Candidate tools:**",
+                                routing_monitor.get("candidate_tool_names", []),
+                            )
+                            st.write("**Executed agent:**", routing_monitor.get("executed_agent", "—"))
+                            st.info(
+                                "The current LangGraph executes one selected agent. "
+                                "Selected clusters contribute candidate tools to ranking; "
+                                "all clusters are not executed independently."
+                            )
                 
                 # Render Citations expander
                 cits = response.get("citations", [])
                 if cits:
-                    with citations_placeholder.container():
+                    with st.container():
                         with st.expander("📚 View Citations & Reference Sources", expanded=False):
                             for c in cits:
                                 score_pct = int(c["score"] * 100)
@@ -178,6 +227,7 @@ def show_chat():
                 # If this was a new session, update state and rerun to load sidebar session ID
                 if st.session_state.current_session_id is None:
                     st.session_state.current_session_id = response["session_id"]
+                    st.session_state.is_new_chat = False
                     st.rerun()
             else:
                 message_placeholder.markdown("⚠️ Sorry, I could not generate a response. Please check if backend services are running.")
@@ -190,6 +240,7 @@ def show_chat():
             if st.button("🗑️ Clear Chat History", use_container_width=True):
                 # We can call delete session or similar. We will just start a new session locally.
                 st.session_state.current_session_id = None
+                st.session_state.is_new_chat = True
                 st.toast("Cleared active session. Previous sessions are saved in history.")
                 st.rerun()
         with btn_col2:

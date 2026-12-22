@@ -99,6 +99,55 @@ def get_dashboard_metrics() -> Optional[Dict[str, Any]]:
         return response.json()
     return None
 
+
+def get_latest_routing_monitor() -> Optional[Dict[str, Any]]:
+    """Fetch the latest C1 routing metadata for the authenticated user."""
+    response = api_request("GET", "/monitoring/routing/latest")
+    return response.json() if response.status_code == 200 else None
+
+
+def get_cluster_monitor() -> Optional[Dict[str, Any]]:
+    """Fetch the current C2 hierarchy and clustering diagnostics."""
+    response = api_request("GET", "/monitoring/clusters")
+    return response.json() if response.status_code == 200 else None
+
+
+def register_test_mcp_tool(name: str, description: str, category: str = "retrieval") -> Optional[Dict[str, Any]]:
+    response = api_request(
+        "POST",
+        "/monitoring/tools/register",
+        json_data={"name": name, "description": description, "category": category},
+    )
+    if response.status_code in (200, 201):
+        return response.json()
+    try:
+        st.error(response.json().get("detail", "Failed to register temporary MCP tool."))
+    except ValueError:
+        st.error("Failed to register temporary MCP tool.")
+    return None
+
+
+def rebuild_test_hierarchy() -> Optional[Dict[str, Any]]:
+    response = api_request("POST", "/monitoring/clusters/rebuild")
+    if response.status_code == 200:
+        return response.json()
+    try:
+        st.error(response.json().get("detail", "Failed to rebuild MCP hierarchy."))
+    except ValueError:
+        st.error("Failed to rebuild MCP hierarchy.")
+    return None
+
+
+def cleanup_test_mcp_tools() -> Optional[Dict[str, Any]]:
+    response = api_request("DELETE", "/monitoring/tools/temporary")
+    if response.status_code == 200:
+        return response.json()
+    try:
+        st.error(response.json().get("detail", "Failed to clean up temporary MCP tools."))
+    except ValueError:
+        st.error("Failed to clean up temporary MCP tools.")
+    return None
+
 def get_uploaded_documents() -> List[Dict[str, Any]]:
     """Fetch the list of user documents."""
     response = api_request("GET", "/documents")

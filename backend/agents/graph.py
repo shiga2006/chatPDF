@@ -153,7 +153,9 @@ def memory_node(state: AgentState) -> dict:
     
     return {
         "query": rewritten_query,
-        "normalized_query": rewritten_query
+        "normalized_query": rewritten_query,
+        "original_query": query,
+        "rewritten_query": rewritten_query,
     }
 
 def coarse_router_node(state: AgentState) -> dict:
@@ -242,6 +244,22 @@ def supervisor_node(state: AgentState) -> dict:
     selected_domain = state.get("selected_domain", "general")
     subtasks = state.get("subtasks", [])
     query_lower = query.lower()
+    original_query = state.get("original_query") or query
+    mcp_monitoring = {
+        "query": original_query,
+        "original_query": original_query,
+        "rewritten_query": query,
+        "status": "bypassed",
+        "bypass_reason": "keyword_override",
+        "selected_cluster_ids": [],
+        "cluster_probabilities": {},
+        "normalized_entropy": None,
+        "selected_clusters": [],
+        "candidate_tools": [],
+        "selected_tool": None,
+        "executed_agent": None,
+        "multi_cluster_execution_supported": False,
+    }
     
     # --- Fast keyword overrides (highest priority) ---
     if any(k in query_lower for k in ["compare", "comparison", "versus", " vs ", "difference", "similarities"]):
@@ -252,6 +270,10 @@ def supervisor_node(state: AgentState) -> dict:
             "selected_tools": state.get("selected_tools", []),
             "mcp_routing_decision": "comparison",
             "mcp_routing_confidence": 1.0,
+            "mcp_routing_details": {
+                **mcp_monitoring,
+                "executed_agent": next_agent,
+            },
         }
     if any(k in query_lower for k in ["summarize", "summary", "overview", "bullet points", "executive summary"]):
         next_agent = "summary_agent"
@@ -261,6 +283,10 @@ def supervisor_node(state: AgentState) -> dict:
             "selected_tools": state.get("selected_tools", []),
             "mcp_routing_decision": "summary",
             "mcp_routing_confidence": 1.0,
+            "mcp_routing_details": {
+                **mcp_monitoring,
+                "executed_agent": next_agent,
+            },
         }
 
     # --- MCP Clustering Routing ---
@@ -268,6 +294,25 @@ def supervisor_node(state: AgentState) -> dict:
         mcp_decision = mcp_tool_router.route_query(query)
         mcp_confidence = mcp_decision.confidence
         mcp_category = mcp_decision.category
+        mcp_monitoring = {
+            **mcp_decision.to_dict(),
+            "query": query,
+            "status": "selected" if not mcp_decision.is_fallback else "fallback",
+            "selected_clusters": [
+                {
+                    "id": cluster_id,
+                    "label": f"Domain {cluster_id}",
+                    "probability": mcp_decision.cluster_probabilities.get(cluster_id),
+                }
+                for cluster_id in mcp_decision.selected_cluster_ids
+            ],
+            "candidate_tools": [
+                mcp_tool_router._tool_monitoring_info(name)
+                for name in mcp_decision.candidate_tool_names
+            ],
+            "executed_agent": None,
+            "multi_cluster_execution_supported": False,
+        }
 
         logger.info(
             "MCP cluster routing: category=%s, tool=%s, confidence=%.3f, fallback=%s",
@@ -286,14 +331,21 @@ def supervisor_node(state: AgentState) -> dict:
         if mcp_confidence >= 0.35 and not mcp_decision.is_fallback:
             next_agent = category_to_agent.get(mcp_category, "retrieval_agent")
             logger.info("MCP cluster routing -> %s (conf=%.3f)", next_agent, mcp_confidence)
+            mcp_monitoring["executed_agent"] = next_agent
+            mcp_monitoring["execution_status"] = "single_agent_selected"
             return {
                 "next_agent": next_agent,
                 "selected_tools": state.get("selected_tools", []),
                 "mcp_routing_decision": mcp_category,
                 "mcp_routing_confidence": mcp_confidence,
+                "mcp_routing_details": mcp_monitoring,
             }
     except Exception as exc:
         logger.warning("MCP routing error (falling through): %s", exc)
+        mcp_monitoring.update({
+            "status": "routing_error",
+            "error": str(exc),
+        })
 
     # --- K-Means Query Intent Routing ---
     if cluster_manager.is_trained:
@@ -317,6 +369,12 @@ def supervisor_node(state: AgentState) -> dict:
                     "selected_tools": state.get("selected_tools", []),
                     "mcp_routing_decision": next_agent.replace("_agent", ""),
                     "mcp_routing_confidence": cluster_confidence,
+                    "mcp_routing_details": {
+                        **mcp_monitoring,
+                        "status": "fallback_to_query_intent",
+                        "executed_agent": next_agent,
+                        "execution_status": "single_agent_selected",
+                    },
                 }
         except Exception:
             pass
@@ -349,7 +407,16 @@ def supervisor_node(state: AgentState) -> dict:
     logger.info(f"Supervisor routed to: {next_agent} for domain={selected_domain} with {len(subtasks)} subtasks")
     return {
         "next_agent": next_agent,
-        "selected_tools": state.get("selected_tools", [])
+        "selected_tools": state.get("selected_tools", []),
+        "mcp_routing_details": {
+            **mcp_monitoring,
+            "status": (
+                "fallback_to_supervisor" if mcp_monitoring.get("status") != "bypassed"
+                else "bypassed"
+            ),
+            "executed_agent": next_agent,
+            "execution_status": "single_agent_selected",
+        },
     }
 
 def verification_node(state: AgentState) -> dict:
