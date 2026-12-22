@@ -163,6 +163,22 @@ def _sanitize(value: Any) -> Any:
     return value
 
 
+def _map_ragas_sample(sample: Dict[str, Any]) -> Dict[str, Any]:
+    """Map RAGAS column names back to our canonical names for HTML/MD reports."""
+    mapped = {}
+    mapped["question"] = sample.get("question") or sample.get("user_input", "")
+    mapped["answer"] = sample.get("answer") or sample.get("response", "")
+    mapped["ground_truth"] = sample.get("ground_truth") or sample.get("reference", "")
+    mapped["contexts"] = sample.get("contexts") or sample.get("retrieved_contexts", [])
+    for metric in ["faithfulness", "answer_relevancy", "context_precision", "context_recall"]:
+        v = sample.get(metric)
+        if isinstance(v, float) and math.isnan(v):
+            mapped[metric] = None
+        else:
+            mapped[metric] = v
+    return mapped
+
+
 def _format_markdown_report(payload: Dict[str, Any]) -> str:
     """Format the evaluation results as a Markdown report."""
     lines: List[str] = []
@@ -177,6 +193,7 @@ def _format_markdown_report(payload: Dict[str, Any]) -> str:
     summary = payload.get("summary", {})
     lines.append("## Summary")
     lines.append("")
+    has_scores = False
     lines.append(f"| Metric | Average Score |")
     lines.append(f"|--------|--------------:|")
     for metric_name in [
@@ -187,9 +204,10 @@ def _format_markdown_report(payload: Dict[str, Any]) -> str:
     ]:
         value = summary.get(metric_name)
         if value is not None:
-            if metric_name == "answer_relevancy" and metric_name not in summary:
-                value = summary.get("answer_relevance")
+            has_scores = True
             lines.append(f"| {metric_name} | {value:.4f} |")
+    if not has_scores:
+        lines.append("| _No scores available (API quota / evaluation errors)_ | - |")
     lines.append("")
     lines.append(f"**Total samples:** {summary.get('rows', 0)}")
     lines.append("")
@@ -199,23 +217,28 @@ def _format_markdown_report(payload: Dict[str, Any]) -> str:
         lines.append("## Per-Sample Scores")
         lines.append("")
         for i, sample in enumerate(samples, start=1):
+            s = _map_ragas_sample(sample)
             lines.append(f"### Sample #{i}")
             lines.append("")
-            lines.append(f"- **Question:** {sample.get('question', 'N/A')}")
-            lines.append(f"- **Answer:** {sample.get('answer', 'N/A')}")
-            lines.append(f"- **Ground Truth:** {sample.get('ground_truth', 'N/A')}")
+            lines.append(f"- **Question:** {s.get('question', 'N/A')[:150]}")
+            lines.append(f"- **Answer:** {s.get('answer', 'N/A')[:150]}")
+            lines.append(f"- **Ground Truth:** {s.get('ground_truth', 'N/A')[:150]}")
             lines.append("")
             lines.append("| Metric | Score |")
             lines.append("|--------|------:|")
+            has_sample_scores = False
             for metric_name in [
                 "faithfulness",
                 "answer_relevancy",
                 "context_precision",
                 "context_recall",
             ]:
-                value = sample.get(metric_name)
+                value = s.get(metric_name)
                 if value is not None:
+                    has_sample_scores = True
                     lines.append(f"| {metric_name} | {value:.4f} |")
+            if not has_sample_scores:
+                lines.append("| _No scores_ | - |")
             lines.append("")
 
     return "\n".join(lines)
@@ -226,6 +249,7 @@ def _format_html_report(payload: Dict[str, Any]) -> str:
     summary = payload.get("summary", {})
 
     metric_rows = ""
+    has_scores = False
     for metric_name in [
         "faithfulness",
         "answer_relevancy",
@@ -234,38 +258,59 @@ def _format_html_report(payload: Dict[str, Any]) -> str:
     ]:
         value = summary.get(metric_name)
         if value is not None:
-            pct = value * 100
+            has_scores = True
+            pct = min(value * 100, 100.0)
             color = "#22c55e" if value >= 0.7 else "#eab308" if value >= 0.4 else "#ef4444"
             metric_rows += f"""
             <tr>
                 <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb; font-weight: 500;">{metric_name}</td>
                 <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb;">
                     <div style="background: #e5e7eb; border-radius: 999px; height: 20px; width: 200px; overflow: hidden;">
-                        <div style="background: {color}; height: 100%; width: {pct}%; border-radius: 999px;"></div>
-                    </div>
+                        <div style="background: {color}; height: 100%; width: {pct:.1f}%; border-radius: 999px;"></div>
                 </td>
                 <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb; text-align: right; font-family: monospace; color: {color};">{value:.4f}</td>
             </tr>"""
 
+    if not has_scores:
+        metric_rows = """
+            <tr>
+                <td colspan="3" style="padding: 16px; text-align: center; color: #9ca3af;">
+                    No metric scores available. This may be due to API quota limits or evaluation errors.
+                </td>
+            </tr>"""
+
     samples_html = ""
     for i, sample in enumerate(payload.get("samples", []), start=1):
+        s = _map_ragas_sample(sample)
         sample_metrics = ""
+        has_sample_scores = False
         for metric_name in [
             "faithfulness",
             "answer_relevancy",
             "context_precision",
             "context_recall",
         ]:
-            value = sample.get(metric_name)
+            value = s.get(metric_name)
             if value is not None:
-                sample_metrics += f"<tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>{metric_name}</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>{value:.4f}</td></tr>"
+                has_sample_scores = True
+                sample_metrics += (
+                    f"<tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>{metric_name}</td>"
+                    f"<td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>{value:.4f}</td></tr>"
+                )
+
+        if not has_sample_scores:
+            sample_metrics = '<tr><td colspan="2" style="padding:8px 12px;text-align:center;color:#9ca3af;font-style:italic;">No scores available</td></tr>'
+
+        q_text = (s.get("question", "") or "")[:200]
+        a_text = (s.get("answer", "") or "")[:200]
+        gt_text = (s.get("ground_truth", "") or "")[:200]
 
         samples_html += f"""
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
             <h4 style="margin:0 0 8px 0;color:#111827;">Sample #{i}</h4>
-            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> {sample.get('question','')}</p>
-            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> {sample.get('answer','')}</p>
-            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> {sample.get('ground_truth','')}</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> {q_text}</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> {a_text}</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> {gt_text}</p>
             <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;">{sample_metrics}</table>
         </div>"""
 
@@ -294,7 +339,6 @@ def _format_html_report(payload: Dict[str, Any]) -> str:
                 <div>Generated: {payload.get('generated_at', 'N/A')}</div>
                 <div>Judge: {payload.get('judge_model', 'N/A')} | Embedding: {payload.get('embedding_model', 'N/A')}</div>
                 <div>Samples: {summary.get('rows', 0)}</div>
-            </div>
             <h3>Aggregate Scores</h3>
             <table>
                 <thead><tr><th>Metric</th><th>Score</th><th style="text-align:right;">Value</th></tr></thead>
@@ -305,7 +349,6 @@ def _format_html_report(payload: Dict[str, Any]) -> str:
             <h3>Per-Sample Breakdown</h3>
             {samples_html}
         </div>
-    </div>
 </body>
 </html>"""
 
@@ -412,12 +455,13 @@ def run_evaluation(
         print("PER-SAMPLE BREAKDOWN")
         print("=" * 60)
         for i, sample in enumerate(per_sample, start=1):
+            s = _map_ragas_sample(sample)
             print(f"\n--- Sample #{i} ---")
-            print(f"  Question   : {sample.get('question', 'N/A')[:80]}...")
-            print(f"  Faithfulness    : {sample.get('faithfulness', 'N/A')}")
-            print(f"  Answer Relevancy: {sample.get('answer_relevancy', sample.get('answer_relevance', 'N/A'))}")
-            print(f"  Context Precision: {sample.get('context_precision', 'N/A')}")
-            print(f"  Context Recall  : {sample.get('context_recall', 'N/A')}")
+            print(f"  Question   : {(s.get('question', 'N/A') or '')[:80]}...")
+            print(f"  Faithfulness    : {s.get('faithfulness', 'N/A')}")
+            print(f"  Answer Relevancy: {s.get('answer_relevancy', 'N/A')}")
+            print(f"  Context Precision: {s.get('context_precision', 'N/A')}")
+            print(f"  Context Recall  : {s.get('context_recall', 'N/A')}")
 
     return payload
 
@@ -476,4 +520,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

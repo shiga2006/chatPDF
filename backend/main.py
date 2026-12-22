@@ -28,7 +28,16 @@ except Exception as e:
 app = FastAPI(
     title="Enterprise Agentic AI Knowledge Assistant API",
     description="Agentic multi-agent document search and comparison assistant powered by LangGraph, ChromaDB, and MySQL.",
-    version="1.0.0"
+    version="1.0.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json",
+    swagger_ui_parameters={"docExpansion": "list", "defaultModelsExpandDepth": 1},
+    openapi_tags=[
+        {"name": "C1 Routing Monitoring", "description": "Read-only confidence-adaptive soft-routing diagnostics."},
+        {"name": "C2 Hierarchy Monitoring", "description": "Read-only MCP domain/sub-domain/tool hierarchy and clustering metrics."},
+        {"name": "C2 Development Tools", "description": "Development-only real MCP registration, rebuild and cleanup operations."},
+    ],
 )
 
 # CORS configurations for cross-origin API calls (Frontend <-> Backend)

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAGAS Evaluation Report - CNN/DailyMail</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f3f4f6; margin: 0; padding: 20px; color: #1f2937; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 24px; margin-bottom: 20px; }
+        h1 { margin: 0 0 4px 0; font-size: 24px; }
+        .meta { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+        table { border-collapse: collapse; width: 100%; }
+        th { text-align: left; padding: 8px 16px; border-bottom: 2px solid #e5e7eb; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7280; }
+        .score-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>RAGAS Evaluation Report</h1>
+            <div class="meta">
+                <div>Dataset: CNN/DailyMail (test split)</div>
+                <div>Generated: 2026-07-26T09:27:14.993776Z</div>
+                <div>Samples: 30</div>
+                <div>Method: Local embeddings (sentence-transformers)</div>
+            </div>
+            <h3>Aggregate Scores</h3>
+            <table>
+                <thead><tr><th>Metric</th><th>Score</th><th style="text-align:right;">Value</th></tr></thead>
+                <tbody>
+            <tr>
+                <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb; font-weight: 500;">faithfulness</td>
+                <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb;">
+                    <div style="background: #e5e7eb; border-radius: 999px; height: 20px; width: 200px; overflow: hidden;">
+                        <div style="background: #eab308; height: 100%; width: 42.79%; border-radius: 999px;"></div>
+                    </div>
+                </td>
+                <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb; text-align: right; font-family: monospace; color: #eab308;">0.4279</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb; font-weight: 500;">answer_relevancy</td>
+                <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb;">
+                    <div style="background: #e5e7eb; border-radius: 999px; height: 20px; width: 200px; overflow: hidden;">
+                        <div style="background: #22c55e; height: 100%; width: 71.28999999999999%; border-radius: 999px;"></div>
+                    </div>
+                </td>
+                <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb; text-align: right; font-family: monospace; color: #22c55e;">0.7129</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb; font-weight: 500;">context_precision</td>
+                <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb;">
+                    <div style="background: #e5e7eb; border-radius: 999px; height: 20px; width: 200px; overflow: hidden;">
+                        <div style="background: #22c55e; height: 100%; width: 71.55%; border-radius: 999px;"></div>
+                    </div>
+                </td>
+                <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb; text-align: right; font-family: monospace; color: #22c55e;">0.7155</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb; font-weight: 500;">context_recall</td>
+                <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb;">
+                    <div style="background: #e5e7eb; border-radius: 999px; height: 20px; width: 200px; overflow: hidden;">
+                        <div style="background: #eab308; height: 100%; width: 47.349999999999994%; border-radius: 999px;"></div>
+                    </div>
+                </td>
+                <td style="padding: 8px 16px; border-bottom: 1px solid #e5e7eb; text-align: right; font-family: monospace; color: #eab308;">0.4735</td>
+            </tr></tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h3>Per-Sample Breakdown</h3>
+            
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #1</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: (CNN) I see signs of a revolution everywhere</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> (CNN) I see signs of a revolution everywhere. I see it in the op-ed pages of the newspapers, and on the state ballots in nearly half the country. I see it in politicians who once preferred to play it ...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> CNN's Dr. Sanjay Gupta says we should legalize medical marijuana now .
+He says he knows how easy it is do nothing "because I did nothing for too long"</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.2146</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6097</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.3354</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.1359</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #2</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: He looks barely teenage</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> He looks barely teenage. But this child has amassed thousands of Twitter followers with his pictorial updates of 'gang life'. The baby-faced boy from Memphis, Tennessee, poses with guns, cash, and bag...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Child has amassed thousands of Twitter followers with 'gang life' photos .
+In one video he points gun at camera as adults look on unfazed .
+His tweets have prompted backlash with calls for interventio...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4447</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4923</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6866</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4360</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #3</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: New Jersey Governor Chris Christie wasn't looking too presidential Tuesday night when he got into a heated debate with a veteran teacher at a town hall meeting</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> New Jersey Governor Chris Christie wasn't looking too presidential Tuesday night when he got into a heated debate with a veteran teacher at a town hall meeting. And now the state's largest teacher's u...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> The presidential hopeful held a town hall meeting in Kenilworth on Tuesday .
+During the meeting, high school English teacher Kathy Mooney got up to ask the governor a question about pensions .
+She ask...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.3858</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7320</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5464</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.3489</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #4</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: YouTube star Cassey Ho has hit back at critics with a powerful and provocative new video, highlighting the cruel comments left by viewers of her fitness-focused clips who ...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> YouTube star Cassey Ho has hit back at critics with a powerful and provocative new video, highlighting the cruel comments left by viewers of her fitness-focused clips who accuse the trim and toned onl...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Cassey Ho boasts over two million subscribers on her YouTube channel Blogilates .
+The 28-year-old receives hundreds of comments a day telling her that she needs to lose weight .</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5262</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8388</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6949</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4898</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #5</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: British taekwondo fighter Aaron Cook has confirmed he plans to compete for Moldova at the 2016 Olympics in Rio</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> British taekwondo fighter Aaron Cook has confirmed he plans to compete for Moldova at the 2016 Olympics in Rio. Dorset-born Cook, 24, who was overlooked for the Great Britain taekwondo squad at London...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Aaron Cook was overlooked by Team GB for the London Olympics .
+Taekwondo star has received citizenship from Moldova and plans to fight for them at the Rio 2016 Games .
+The British Olympic Association ...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5184</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8364</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8609</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4849</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #6</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: As the countdown continues to Floyd Mayweather's mega-fight with Manny Pacquiao in Las Vegas on May 2, The Money Man's daughter Iyanna Mayweather has shared her thoughts a...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> As the countdown continues to Floyd Mayweather's mega-fight with Manny Pacquiao in Las Vegas on May 2, The Money Man's daughter Iyanna Mayweather has shared her thoughts about life in training with he...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Floyd Mayweather will fight Manny Pacquiao in Las Vegas on May 2 .
+The bout is expected to generate $300 million in revenue .
+Iyanna Mayweather has been in training camp with her father Floyd .</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4716</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8288</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7620</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5354</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #7</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: Arsene Wenger admits he is concerned Theo Walcott’s confidence is plummeting after his struggles with England this week</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> Arsene Wenger admits he is concerned Theo Walcott’s confidence is plummeting after his struggles with England this week. The Arsenal manager will have a heart-to-heart chat with the forward ahead of S...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Arsene Wenger will have chat with Theo Walcott ahead of Arsenal clash .
+Walcott was substituted after 55 minutes of England's draw with Italy .
+Arsenal boss is Wenger is concerned by the winger's conf...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.3641</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8410</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7386</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5584</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #8</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: An Australian doctor is the face of the latest Islamic State propaganda video in which the terrorist organisation announces the launch of its own health service in Syria</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> An Australian doctor is the face of the latest Islamic State propaganda video in which the terrorist organisation announces the launch of its own health service in Syria. The propaganda video shows a ...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> New video features an Australian doctor called Abu Yusuf al-Australi .
+The doctor calls on foreigners with training to join the ISIS health service .
+He is seen handling babies while dressed in wester...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.3942</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8245</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8244</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5154</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #9</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: As Prime Minister David Cameron puts it, on St George’s Day  we should ‘celebrate everything it is to be English’</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> As Prime Minister David Cameron puts it, on St George’s Day  we should ‘celebrate everything it is to be English’. But what does it mean to be English? From the Romans, Saxons and Normans many hundred...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Fish and chips has believed to be partly Portuguese and partly Belgian .
+The tea bag was accidentally invented by a New York tea merchant .
+Saint George himself is thought to have been born in Syria .</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.2751</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5646</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6240</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.3562</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #10</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: A 13-year-old Indian girl faced with an arranged marriage has written a letter to her teacher begging her to stop the wedding (stock image above) A 13-year-old Indian girl...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> A 13-year-old Indian girl faced with an arranged marriage has written a letter to her teacher begging her to stop the wedding (stock image above) A 13-year-old Indian girl faced with an arranged marri...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Duli Hembrom wrote to the principal at Milan Mithi Uchha Vidyalaya .
+Said parents refused to cancel the wedding and did not want to go ahead .
+Child Marriage Restraint Act specifies a girl must be 18 ...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4811</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7176</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7721</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5011</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #11</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: Hillsborough investigators have launched an appeal to track down  fans who tended to the wounded as they lay dying on the pitch at the 1989 disaster</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> Hillsborough investigators have launched an appeal to track down  fans who tended to the wounded as they lay dying on the pitch at the 1989 disaster. Photographs which show the men and woman rushing t...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Investigators have released a handful of photographs to help inquiries .
+They show fans rushing to tend to the dying as they lay on football pitch .
+Police say the people photographed could address un...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4569</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7587</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7318</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4068</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #12</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: (CNN)Sunday's announcement that Corinthian Colleges Inc</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> (CNN)Sunday's announcement that Corinthian Colleges Inc. would shut down all of its remaining 28 campuses is a positive development in a long struggle to hold for-profit colleges accountable. Corinthi...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> David Wheeler: Corinthian, considered a "predator" school, will shut down campuses .
+Wheeler: Students of for-profit colleges are hapless victims; their debts should be forgiven .</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4300</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6484</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6392</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5762</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #13</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: Bayern Munich legend Franz Beckenbauer believes Jurgen Klopp could succeed Pep Guardiola at the Allianz Arena</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> Bayern Munich legend Franz Beckenbauer believes Jurgen Klopp could succeed Pep Guardiola at the Allianz Arena. Klopp, who won two Bundesliga titles in seven years, has confirmed he will leave Borussia...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Franz Beckenbauer thinks Jurgen Klopp could be next Bayern Munich boss .
+Klopp has already confirmed he will leave Borussia Dortmund this summer .
+Beckenebauer believes Klopp has what it takes to repl...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5530</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7650</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8324</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6515</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #14</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: Faris Al-Khori, 62, was found with a hoard of explosive ingredients and recipes for bombs in his flats</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> Faris Al-Khori, 62, was found with a hoard of explosive ingredients and recipes for bombs in his flats . A former Syrian doctor has been jailed after police discovered a hoard of explosive ingredients...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Faris Al-Khori, 62, was found with dozens of bomb-making ingredients .
+Police found chemicals, nails, ball bearings, toxic beans and instructions .
+Discovery made during a fire at his block of flats i...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4053</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8074</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8338</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4469</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #15</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: David Cameron will say that high taxes are 'immoral' as 14 million working households receive a tax cut</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> David Cameron will say that high taxes are 'immoral' as 14 million working households receive a tax cut . David Cameron will say today that high taxes and wasteful government spending are ‘immoral’ as...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> More than nine in ten working households will receive a tax cut from today .
+Personal allowance rising to £10,600 - putting extra £17 a month in pockets .
+Cameron due to set out case for people keepin...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5049</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7893</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6561</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4219</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #16</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: Police say they have no objections to the late afternoon kick-off for Sunday's Manchester derby at Old Trafford</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> Police say they have no objections to the late afternoon kick-off for Sunday's Manchester derby at Old Trafford. With plenty at stake for both United and City – both sides are challenging for a top-fo...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Manchester United take on Manchester City on Sunday .
+Match will begin at 4pm local time at United's Old Trafford home .
+Police have no objections to kick-off being so late in the afternoon .
+Last lat...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4598</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8107</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6658</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4872</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #17</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: Crawling commando-style underneath an open-sided Land Rover, I came virtually nose to nose with a 4,500lb horned rhino</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> Crawling commando-style underneath an open-sided Land Rover, I came virtually nose to nose with a 4,500lb horned rhino. I tried to slow my breathing as she looked straight at me. I needed to be calm t...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Alexander Kutner travelled with his Sky presenter mum, Kay Burley .
+They stayed at the Ulusaba reserve in South Africa's Sabi Sands .
+The  stay at Cliff Lodge had luxury furnishings, soft sheets and a...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.2769</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6334</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.3626</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.2351</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #18</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: The mother of a pregnant woman who woke up from a four-month coma earlier this month said she knew doctors were wrong when they told her that her 20-year-old daughter woul...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> The mother of a pregnant woman who woke up from a four-month coma earlier this month said she knew doctors were wrong when they told her that her 20-year-old daughter wouldn't wake up. Anna Moser's da...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Sharista Giles of Sweetwater, Tennessee, went into a coma after a car accident in December .
+Doctors forced delivery of her baby in January and Giles opened her eyes for the first time earlier this mo...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4362</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5792</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8477</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5725</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #19</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: (CNN)I would have done anything to get to Europe</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> (CNN)I would have done anything to get to Europe. It was worth the risk, the bad treatment and the fear, hard as that may be to believe. Simply put, I have a better life now than I did before. But my ...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Moutassem Yazbek describes harrowing 12-day journey from Turkey to Italy .
+Yazbek, a Syrian refugee, paid a smuggler $6,500 to get him to Italy in December .</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.2168</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4269</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5405</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4387</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #20</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: Leicester City midfielder Esteban Cambiasso knows what it feels like to claim football's biggest prizes but says saving the Premier League strugglers from relegation would...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> Leicester City midfielder Esteban Cambiasso knows what it feels like to claim football's biggest prizes but says saving the Premier League strugglers from relegation would be one of the highlights of ...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Decorated former Argentina international Esteban Cambiasso says that keeping Leicester up this season would be like 'another cup'
+The former Inter Milan and Real Madrid midfielder joined Leicester las...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5075</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7540</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7924</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6346</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #21</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: A murderer who strangled a woman and put her body in a cupboard has been rearrested after three weeks on the run</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> A murderer who strangled a woman and put her body in a cupboard has been rearrested after three weeks on the run. William Kerr absconded from a bail hostel in Hull after he was released from HMP Stock...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> William Kerr was released on licence in January but left bail hostel in Hull .
+53-year-old was jailed in 1998 for the murder of Maureen Comfort .
+Ms Comfort's body was found in a cupboard in her flat ...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4103</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4950</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8715</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6039</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #22</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: A cleaner who feared a body he found was a murder victim had in fact found a  900-year-old mummy</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> A cleaner who feared a body he found was a murder victim had in fact found a  900-year-old mummy. The preserved remains were discovered in a cardboard box by street cleaners in north-western Peru. The...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> The stolen Peruvian mummy was abandoned by archaeological dig site .
+Street cleaners found the remains in a box and called police .
+Believed stolen from Chan Chan capital of the Chimu Empire .</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5270</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5794</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8453</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5907</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #23</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: Hundreds of passengers on a New York City subway train were evacuated from cars in an underwater tunnel after a fire during the Monday morning commute</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> Hundreds of passengers on a New York City subway train were evacuated from cars in an underwater tunnel after a fire during the Monday morning commute. A train heading from Queens into Manhattan was s...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Train suddenly stopped on 7 line between Queens and Manhattan .
+Passengers evacuated to Grand Central Station with rescue train .
+Riders spent roughly and hour and a half trapped underground .
+No inju...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4562</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6706</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7421</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4710</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #24</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: Wasps made an honourable and defiant exit from the Champions Cup on Sunday as they took the holders to the wire and may have clinched a seismic upset, but for a glaring of...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> Wasps made an honourable and defiant exit from the Champions Cup on Sunday as they took the holders to the wire and may have clinched a seismic upset, but for a glaring official oversight. Dai Young’s...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Toulon beat Wasps in their European Rugby Champions Cup quarter-final .
+Toulon and Wasps scored two tries each at the Felix Mayol Stadium .
+No 10 Frederic Michalak kicked six penalties and two convers...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4054</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6976</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6755</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.3699</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #25</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: Jonathan Trott's first innings on his return to Test cricket for the first time in 17 months was brief and unsuccessful, as he was caught at first slip just three balls in</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> Jonathan Trott's first innings on his return to Test cricket for the first time in 17 months was brief and unsuccessful, as he was caught at first slip just three balls in. Trott last played a Test fo...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Jonathan Trott out after three balls, caught by Darren Bravo at slip .
+Trott is playing his first Test for over a year after stress-related illness .
+Warwickshire batsman was promoted to open, but fai...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6539</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8292</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8723</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5302</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #26</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: A Briton jailed in Burma for using an image of the Buddha to promote his bar has been ‘abandoned’ by the Foreign Office, according to human rights campaigners</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> A Briton jailed in Burma for using an image of the Buddha to promote his bar has been ‘abandoned’ by the Foreign Office, according to human rights campaigners. Phil Blackwood was sentenced to two-and-...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Phil Blackwood was sentenced to two-and-a-half years with hard labour .
+Posted the mocked-up image advertising a cheap drinks night on Facebook .
+32-year-old was found guilty of insulting religion des...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4051</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7175</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.6424</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.3685</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #27</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: Ronald Koeman called for Southampton's players to show maturity, nous and respect after Victor Wanyama's future came under question</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> Ronald Koeman called for Southampton's players to show maturity, nous and respect after Victor Wanyama's future came under question. This weekend brings with it arguably Saints' biggest match of the s...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Ronald Koeman has urged his team to focus on European qualification .
+Koeman is trying to ignore media speculation about his players .
+The Saints manager rubbished claims about Victor Wanyama leaving ...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.3513</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7860</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7778</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5741</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #28</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: A Wisconsin church's four-decade tradition of people mud-wrestling pigs at a summer fundraiser has been cancelled after complaints the animals were 'punched in the face, b...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> A Wisconsin church's four-decade tradition of people mud-wrestling pigs at a summer fundraiser has been cancelled after complaints the animals were 'punched in the face, body slammed and jumped on'. S...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> St Patrick's Parish in Wisconsin said its four-decade tradition, Original Pig Rassle, will be replaced with human mud foosball this summer .
+Global Conversation Group started online petition last Augu...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4407</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.8268</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7582</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4383</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #29</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: Memphis Depay had a secret meeting with Manchester United on Wednesday as the club look to tie up a move for the PSV Eindhoven winger</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> Memphis Depay had a secret meeting with Manchester United on Wednesday as the club look to tie up a move for the PSV Eindhoven winger. Depay, 21, jetted to England with representatives including his a...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Manchester United looking to tie up a deal for Memphis Depay .
+The Dutchman has been in scintillating form for PSV this season .
+Depay met with United on Wednesday but Phillip Cocu was unaware .
+Cocu ...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.4908</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7827</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7502</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5185</td></tr></table>
+        </div>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;">
+            <h4 style="margin:0 0 8px 0;color:#111827;">Sample #30</h4>
+            <p style="margin:4px 0;font-size:13px;"><strong>Q:</strong> Summarize this news article: Floyd Mayweather Jnr's personal chef responsible for fuelling the the fighter ahead of his $300million clash with Manny Pacquiao has revealed her boss does have some weakn...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>A:</strong> Floyd Mayweather Jnr's personal chef responsible for fuelling the the fighter ahead of his $300million clash with Manny Pacquiao has revealed her boss does have some weaknesses when it comes to food. ...</p>
+            <p style="margin:4px 0;font-size:13px;"><strong>GT:</strong> Floyd Mayweather meets Manny Pacquiao in Las Vegas on May 2 .
+Chef Q Quiana Jeffries prepares US boxer's food using organic produce .
+She says champ has a soft spots for Twizzlers, noodles and fried h...</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;"><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>faithfulness</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.3737</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>answer_relevancy</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7437</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_precision</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.7834</td></tr><tr><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;'>context_recall</td><td style='padding:4px 12px;border-bottom:1px solid #f3f4f6;text-align:right;font-family:monospace;'>0.5062</td></tr></table>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

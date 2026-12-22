@@ -4,6 +4,7 @@ sqlalchemy
 pymysql
 cryptography
 passlib[bcrypt]
+bcrypt<4.1
 pyjwt
 python-multipart
 streamlit
@@ -20,6 +21,7 @@ python-dotenv
 requests
 pydantic
 pydantic-settings
+email-validator
 scikit-learn
 ragas
 datasets

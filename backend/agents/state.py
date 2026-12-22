@@ -8,6 +8,8 @@ class AgentState(TypedDict):
     session_id: int
     selected_document_ids: Optional[List[int]]
     normalized_query: str
+    original_query: str
+    rewritten_query: str
     selected_domain: str
     selected_tools: List[str]
     subtasks: List[str]
@@ -33,4 +35,5 @@ class AgentState(TypedDict):
     query_intent_confidence: float      # Confidence of cluster assignment
     mcp_routing_decision: str           # MCP tool routing decision (category)
     mcp_routing_confidence: float       # MCP routing confidence score
+    mcp_routing_details: Dict[str, Any] # C1 entropy, clusters, candidates, and execution status
     cluster_diversified_context: List[Dict[str, Any]]  # Diversity-ranked chunks

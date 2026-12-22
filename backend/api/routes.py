@@ -16,7 +16,9 @@ from backend.schemas.api_schemas import (
     UserRegister, UserLogin, Token, DocumentResponse, DocumentRename,
     ChatSessionResponse, ChatMessageResponse, ChatRequest, ChatResponse, CitationSchema,
     DashboardMetrics, RecentDocumentSchema, RecentQuestionSchema,
-    EvaluationRequest, EvaluationResponse, EvaluationReportListItem, EvalSampleItem
+    EvaluationRequest, EvaluationResponse, EvaluationReportListItem, EvalSampleItem,
+    TemporaryMCPToolRequest, MCPToolMonitor, MCPHierarchyMonitor,
+    TemporaryMCPCleanupResponse, MCPRoutingMonitor
 )
 from backend.auth.security import (
     get_current_user, hash_password, verify_password, create_access_token
@@ -24,6 +26,8 @@ from backend.auth.security import (
 from backend.rag.pdf_processor import extract_and_chunk_pdf
 from backend.vectorstore.chroma_service import chroma_service
 from backend.agents.graph import agent_graph
+from backend.agents.mcp_routing import mcp_tool_router
+from backend.agents.mcp_routing.agent_tools import AgentTool
 from backend.agents.llm_factory import get_llm
 from backend.services.summary_service import generate_document_summary
 from backend.models.db_models import EvaluationReport
@@ -34,6 +38,69 @@ from langchain_core.output_parsers import StrOutputParser
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
+
+
+@router.get("/monitoring/routing/latest", response_model=MCPRoutingMonitor, tags=["C1 Routing Monitoring"])
+def get_latest_routing_monitor(
+    current_user: User = Depends(get_current_user),
+):
+    """Return the latest routing decision recorded for the authenticated user."""
+    return mcp_tool_router.get_latest_routing(current_user.id)
+
+
+@router.post("/monitoring/tools/register", response_model=MCPToolMonitor, tags=["C2 Development Tools"])
+def register_monitor_test_tool(
+    payload: TemporaryMCPToolRequest,
+    current_user: User = Depends(get_current_user),
+):
+    """Development-only temporary MCP tool registration; exercise real clustering."""
+    if not settings.MCP_MONITORING_DEV_TOOLS:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Development MCP tool controls are disabled.")
+    name = payload.name.strip()
+    description = payload.description.strip()
+    category = payload.category.strip()
+    if not name or not description:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="name and description are required")
+    tool = AgentTool(
+        name=name,
+        description=description,
+        input_schema={"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]},
+        category=category,
+        domain_tags=[category],
+        priority=payload.priority,
+    )
+    try:
+        return mcp_tool_router.register_temporary_tool(tool)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc))
+
+
+@router.post("/monitoring/clusters/rebuild", response_model=MCPHierarchyMonitor, tags=["C2 Development Tools"])
+def rebuild_monitor_hierarchy(
+    current_user: User = Depends(get_current_user),
+):
+    """Development-only full rebuild for testing silhouette-based initial clustering."""
+    if not settings.MCP_MONITORING_DEV_TOOLS:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Development MCP tool controls are disabled.")
+    return mcp_tool_router.rebuild_hierarchy()
+
+
+@router.delete("/monitoring/tools/temporary", response_model=TemporaryMCPCleanupResponse, tags=["C2 Development Tools"])
+def cleanup_monitor_test_tools(
+    current_user: User = Depends(get_current_user),
+):
+    """Remove development temporary MCP tools and re-cluster the hierarchy."""
+    if not settings.MCP_MONITORING_DEV_TOOLS:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Development MCP tool controls are disabled.")
+    return mcp_tool_router.cleanup_temporary_tools()
+
+
+@router.get("/monitoring/clusters", response_model=MCPHierarchyMonitor, tags=["C2 Hierarchy Monitoring"])
+def get_cluster_monitor(
+    current_user: User = Depends(get_current_user),
+):
+    """Return the router's persisted domain/sub-domain hierarchy and live stats."""
+    return mcp_tool_router.get_monitoring_snapshot()
 
 # Helper function to generate suggested questions for uploaded document
 def generate_suggested_questions(filepath: str, filename: str) -> str:
@@ -441,6 +508,8 @@ def run_chat(
         "messages": messages,
         "query": chat_req.question,
         "normalized_query": chat_req.question,
+        "original_query": chat_req.question,
+        "rewritten_query": chat_req.question,
         "user_id": current_user.id,
         "session_id": session_id,
         "selected_document_ids": chat_req.selected_document_ids,
@@ -462,12 +531,27 @@ def run_chat(
         "query_intent_confidence": 0.0,
         "mcp_routing_decision": "",
         "mcp_routing_confidence": 0.0,
+        "mcp_routing_details": {},
         "cluster_diversified_context": [],
+    }
+    routing_monitor: dict = {
+        "available": False,
+        "status": "unavailable",
+        "message": "Routing details were not returned by the workflow.",
+        "query": chat_req.question,
+        "multi_cluster_execution_supported": False,
     }
     
     try:
         # Run LangGraph Agent workflow
         output_state = agent_graph.invoke(initial_state)
+
+        routing_monitor = output_state.get("mcp_routing_details") or routing_monitor
+        routing_monitor = {
+            **routing_monitor,
+            "available": True,
+        }
+        mcp_tool_router.record_latest_routing(current_user.id, chat_req.question, routing_monitor)
         
         final_answer = output_state.get("final_answer", "")
         citations_list = output_state.get("citations", [])
@@ -496,7 +580,8 @@ def run_chat(
             question=chat_req.question,
             answer=final_answer,
             citations=citations_response,
-            created_at=new_chat.created_at
+            created_at=new_chat.created_at,
+            routing_monitor=routing_monitor,
         )
         
     except Exception as e:
@@ -520,7 +605,8 @@ def run_chat(
             question=chat_req.question,
             answer=error_msg,
             citations=[],
-            created_at=new_chat.created_at
+            created_at=new_chat.created_at,
+            routing_monitor=routing_monitor,
         )
 
 @router.get("/history", response_model=List[dict])
